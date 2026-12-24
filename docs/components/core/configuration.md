@@ -90,6 +90,7 @@ voice_id:
   enabled: false          # true = Speaker-ID aktiv (Core löst Sprecher selbst auf)
   base_url: "http://localhost:8765"   # HTTP-Base-URL des VoiceID-Diensts
   timeout_sec: 3.0
+  trust_threshold: 0.30   # darunter: nur Gast-Rechte (ab Core 0.109.0)
 
 audio:
   sample_rate: 16000
@@ -117,6 +118,23 @@ llm:
 | `voice_id.*` | Anbindung an [VoiceID](../voiceid/index.md) für Speaker-Erkennung |
 | `audio.*` | Erwartetes Audioformat für eingehende Streams |
 | `llm.*` | Ollama/Cloud-LLM für Smalltalk. `system_prompt` liegt in den DB-Settings, nicht hier |
+
+### Unsichere Sprecher-Erkennung
+
+VoiceID gibt zu jeder Erkennung an, wie sicher es ist: eine Zahl zwischen 0 und 1, je höher,
+desto ähnlicher klingt die Stimme dem gespeicherten Profil. Ab Core 0.109.0 gilt: liegt sie
+unter `voice_id.trust_threshold` (Standard `0.30`), bekommt die Person nur Gast-Rechte, und
+Hannah nutzt ihre gespeicherten Erinnerungen nicht. Timer, Wecker und Nachrichten werden
+trotzdem der erkannten Person zugeordnet. Das verringert das Risiko, dass etwa eine Stimme
+aus dem Fernseher mit deinen Rechten etwas schaltet, schließt es aber nicht aus.
+
+- Lehnt Hannah immer wieder Befehle ab, die du eigentlich darfst, setze den Wert niedriger.
+  `0.25` entspricht dem früheren Verhalten.
+- Soll Hannah strenger sein, setze ihn höher.
+
+Wie sicher die Erkennung jeweils war, steht im Log von VoiceID (`Ergebnis: … (Score: …)`).
+Im Container geht das auch ohne Config-Datei über die Umgebungsvariable
+`HANNAH_CORE_VOICE_ID__TRUST_THRESHOLD`.
 
 ### Sprachausgabe im Container
 

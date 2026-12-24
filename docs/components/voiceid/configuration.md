@@ -25,6 +25,10 @@ recognition:
 | `recognition.unknown_threshold` | Ähnlichkeits-Score, unterhalb dessen ein erkannter Sprecher als unbekannt gilt |
 | `recognition.uncertain_threshold` | Score, unterhalb dessen eine Erkennung zwar akzeptiert, aber als unsicher geloggt wird |
 
+Ab welchem Score eine erkannte Person ihre eigenen Rechte bekommt, stellst du nicht hier ein,
+sondern in Core: [`voice_id.trust_threshold`](../core/configuration.md#unsichere-sprecher-erkennung)
+(ab Core 0.109.0).
+
 Ist keine `config.yaml` vorhanden, läuft der Dienst mit genau diesen Werten als Default.
 Speicherort der Voice-Profile ist keine Config-Option, sondern durch das jeweilige
 Install-Verfahren fest vorgegeben — siehe [Installation](installation.md).
