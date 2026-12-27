@@ -189,6 +189,8 @@
     lines.push("      - core_data:/app/data");
     lines.push("      - core_activity_audio:/app/activity_audio");
     lines.push("      - core_audio_dumps:/app/audio_dumps");
+    // Ohne das läuft der Container auf UTC: Uhrzeit, Wecker und Zeit-Trigger
+    lines.push("      - /etc/localtime:/etc/localtime:ro");
     lines = lines.concat(envBlock("    ", buildCoreEnv(sel, secrets)));
 
     // --- hannah-webui --------------------------------------------------------

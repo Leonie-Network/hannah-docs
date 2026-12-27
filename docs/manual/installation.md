@@ -208,6 +208,8 @@ Installations-Script pro Komponente.
               - core_audio_dumps:/app/audio_dumps
               - core_data:/app/data
               - ./core-config.yaml:/etc/hannah/config.yaml:ro
+              # Zeitzone des Rechners, sonst sind Uhrzeit und Wecker verschoben
+              - /etc/localtime:/etc/localtime:ro
 
           hannah-webui:
             image: quay.io/m1kad0/hannah-webui:latest
