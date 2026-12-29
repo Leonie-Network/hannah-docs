@@ -2,13 +2,15 @@
    Aus = grau, An = grün. Die ganze Zeile (label) ist klickbar. */
 
 .hannah-compose-builder label:has(> input[type="checkbox"]),
-.hannah-autodeploy-builder label:has(> input[type="checkbox"]) {
+.hannah-autodeploy-builder label:has(> input[type="checkbox"]),
+.hannah-esphome-builder label:has(> input[type="checkbox"]) {
   cursor: pointer;
   padding: 6px 0;
 }
 
 .hannah-compose-builder input[type="checkbox"],
-.hannah-autodeploy-builder input[type="checkbox"] {
+.hannah-autodeploy-builder input[type="checkbox"],
+.hannah-esphome-builder input[type="checkbox"] {
   -webkit-appearance: none;
   appearance: none;
   position: relative;
@@ -25,7 +27,8 @@
 }
 
 .hannah-compose-builder input[type="checkbox"]::after,
-.hannah-autodeploy-builder input[type="checkbox"]::after {
+.hannah-autodeploy-builder input[type="checkbox"]::after,
+.hannah-esphome-builder input[type="checkbox"]::after {
   content: "";
   position: absolute;
   top: 3px;
@@ -39,24 +42,28 @@
 }
 
 .hannah-compose-builder input[type="checkbox"]:checked,
-.hannah-autodeploy-builder input[type="checkbox"]:checked {
+.hannah-autodeploy-builder input[type="checkbox"]:checked,
+.hannah-esphome-builder input[type="checkbox"]:checked {
   background: #2e9d5b;
 }
 
 .hannah-compose-builder input[type="checkbox"]:checked::after,
-.hannah-autodeploy-builder input[type="checkbox"]:checked::after {
+.hannah-autodeploy-builder input[type="checkbox"]:checked::after,
+.hannah-esphome-builder input[type="checkbox"]:checked::after {
   transform: translateX(20px);
 }
 
 .hannah-compose-builder input[type="checkbox"]:focus-visible,
-.hannah-autodeploy-builder input[type="checkbox"]:focus-visible {
+.hannah-autodeploy-builder input[type="checkbox"]:focus-visible,
+.hannah-esphome-builder input[type="checkbox"]:focus-visible {
   outline: 3px solid var(--md-accent-fg-color--transparent, rgba(91, 79, 209, .45));
   outline-offset: 2px;
 }
 
 /* "Immer dabei"-Schalter: an, aber sichtbar nicht bedienbar */
 .hannah-compose-builder input[type="checkbox"]:disabled,
-.hannah-autodeploy-builder input[type="checkbox"]:disabled {
+.hannah-autodeploy-builder input[type="checkbox"]:disabled,
+.hannah-esphome-builder input[type="checkbox"]:disabled {
   opacity: .5;
   cursor: not-allowed;
 }

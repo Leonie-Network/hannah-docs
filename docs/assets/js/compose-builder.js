@@ -30,7 +30,7 @@
 
   function readSelection(root) {
     var sel = {};
-    ["telegram", "proxy", "voiceid", "timer", "logcollector", "assetserver"].forEach(function (key) {
+    ["telegram", "proxy", "voiceid", "timer", "logcollector", "assetserver", "esphome"].forEach(function (key) {
       sel[key] = root.querySelector('[data-hcb="component-' + key + '"]').checked;
     });
 
@@ -153,6 +153,7 @@
       mysqlRootPassword: randomHex(16),
       mysqlUserPassword: randomHex(16),
       assetServerAdminPassword: randomHex(16),
+      esphomeGatewayPassword: randomHex(12),
     };
 
     var lines = [];
@@ -357,6 +358,41 @@
       volumes.push("asset_server_data");
     }
 
+    // --- hannah-esphome-gateway --------------------------------------------
+    // Im Netzwerk des Rechners (network_mode: host), sonst findet es die ESPHome-Geräte
+    // nicht per mDNS. Deshalb spricht es Core, Broker und Asset Server über die IP des
+    // Docker-Hosts an statt über Container-Namen. Ohne Config-Datei: alles aus der Umgebung.
+    if (sel.esphome) {
+      lines.push("  hannah-esphome-gateway:");
+      lines.push("    image: ghcr.io/leonie-network/hannah-esphome-gateway:latest");
+      lines.push("    container_name: hannah-esphome-gateway");
+      lines.push("    restart: unless-stopped");
+      lines.push("    pull_policy: always");
+      lines.push("    depends_on:");
+      lines.push("      hannah-core:");
+      lines.push("        condition: service_healthy");
+      lines.push("    network_mode: host");
+      lines.push("    volumes:");
+      lines.push("      - esphome_gateway_data:/config");
+      var esphomeEnv = [
+        ["HANNAH_GATEWAY_WEB__PASSWORD", secrets.esphomeGatewayPassword],
+        ["HANNAH_GATEWAY_HANNAH__ADDRESS", sel.hostLanIp + ":50051"],
+      ];
+      if (sel.mqttMode === "bundled") {
+        esphomeEnv.push(["HANNAH_GATEWAY_MQTT__HOST", sel.hostLanIp]);
+      } else {
+        esphomeEnv.push(["HANNAH_GATEWAY_MQTT__HOST", sel.mqttHost]);
+        if (sel.mqttPort) esphomeEnv.push(["HANNAH_GATEWAY_MQTT__PORT", sel.mqttPort]);
+        if (sel.mqttUser) esphomeEnv.push(["HANNAH_GATEWAY_MQTT__USERNAME", sel.mqttUser]);
+        if (sel.mqttPass) esphomeEnv.push(["HANNAH_GATEWAY_MQTT__PASSWORD", sel.mqttPass]);
+      }
+      if (sel.assetserver) {
+        esphomeEnv.push(["HANNAH_GATEWAY_ASSETS__URL", "http://" + sel.hostLanIp + ":8080"]);
+      }
+      lines = lines.concat(envBlock("    ", esphomeEnv));
+      volumes.push("esphome_gateway_data");
+    }
+
     // --- mysql-db (nur bei mitgelieferter Aktivitäts-Log-DB) ----------------
     if (sel.activityLogEnabled && sel.activityLogMode === "bundled") {
       lines.push("  mysql-db:");
@@ -510,6 +546,7 @@
     var yamlCode = root.querySelector('[data-hcb="yaml-code"]');
     var assetNote = root.querySelector('[data-hcb="asset-note"]');
     var piperNote = root.querySelector('[data-hcb="piper-note"]');
+    var esphomeNote = root.querySelector('[data-hcb="esphome-note"]');
     var lastResult = null;
 
     root.querySelector('[data-hcb="generate"]').addEventListener("click", function () {
@@ -530,6 +567,7 @@
       lastResult = buildCompose(sel);
       assetNote.hidden = !sel.assetserver;
       piperNote.hidden = sel.ttsMode !== "piper";
+      esphomeNote.hidden = !sel.esphome;
       yamlCode.textContent = lastResult.compose;
       output.hidden = false;
       output.scrollIntoView({ behavior: "smooth", block: "nearest" });
