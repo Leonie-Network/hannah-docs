@@ -23,7 +23,7 @@ a.hsm-link:hover .hsm-title{text-decoration:underline}
 <div class="hannah-system-map">
   <figure style="margin:0">
     <div class="diagram-scroll">
-      <svg viewBox="0 0 950 380" role="img" aria-label="Übersicht: Satelliten sprechen mit Core, wahlweise über den Proxy. Core verbindet sich mit WebUI, ioBroker-Adapter, Telegram, Chat und Teams, VoiceID, Timer und dem LogCollector.">
+      <svg viewBox="0 0 950 380" role="img" aria-label="Übersicht: Satelliten sprechen mit Core, wahlweise über den Proxy. Core verbindet sich mit WebUI, ioBroker-Adapter, Telegram, Chat und Teams, VoiceID, Timer und dem LogCollector. ESPHome-Geräte sprechen über das ESPHome-Gateway mit Core.">
         <defs>
           <marker id="hsm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <polygon points="0,0 10,5 0,10" fill="#8a97a6" />
@@ -43,6 +43,19 @@ a.hsm-link:hover .hsm-title{text-decoration:underline}
           <text class="hsm-sub" x="300" y="196">entlastet Core</text>
         </a>
         <line class="hsm-line" x1="370" y1="182" x2="420" y2="182" marker-end="url(#hsm-arrow)" />
+
+        <a class="hsm-link" href="esphome-gateway/">
+          <rect class="hsm-box" x="30" y="232" width="160" height="52" rx="9" />
+          <text class="hsm-title" x="110" y="254">ESPHome-Gerät</text>
+          <text class="hsm-sub" x="110" y="272">falls vorhanden</text>
+        </a>
+        <line class="hsm-line" x1="190" y1="258" x2="230" y2="258" marker-end="url(#hsm-arrow)" />
+        <a class="hsm-link" href="esphome-gateway/">
+          <rect class="hsm-box" x="230" y="232" width="140" height="52" rx="9" />
+          <text class="hsm-title" x="300" y="254">ESPHome-</text>
+          <text class="hsm-title" x="300" y="272">Gateway</text>
+        </a>
+        <line class="hsm-line" x1="370" y1="258" x2="420" y2="220" marker-end="url(#hsm-arrow)" />
 
         <a class="hsm-link" href="core/">
           <rect class="hsm-box-core" x="420" y="130" width="220" height="104" rx="12" />
@@ -102,6 +115,7 @@ a.hsm-link:hover .hsm-title{text-decoration:underline}
 | [Core](core/index.md) | Das Herzstück: STT, NLU, TTS, Geräte-Steuerung, Orchestrierung. Alle anderen Komponenten sprechen mit ihr. | Ja | <span data-version="core">–</span> |
 | [WebUI](webui/index.md) | Web-Oberfläche zur Steuerung und Konfiguration | Ja | <span data-version="webui">–</span> |
 | [Satellit](satellite/index.md) | ESP32-S3-Hardware, nimmt Sprachbefehle auf | Ja (mind. einer) | <span data-version="satellite-esp">–</span> |
+| [ESPHome-Gateway](esphome-gateway/index.md) | Macht aus einem ESPHome-Sprachgerät einen Hannah-Satelliten (experimentell) | Bei Bedarf | <span data-version="esphome-gateway">–</span> |
 | [Asset Server](asset-server/index.md) | Liefert Sound-Assets (Klingeln, Hinweistöne) an die Satelliten aus | Ja (für Sound-Feedback) | <span data-version="asset-server">–</span> |
 | [Proxy](proxy/index.md) | Nimmt Core die UDP-Audio-Verarbeitung der Satelliten ab — sinnvoll, wenn viele Satelliten Core sonst zu sehr belasten würden | Bei Bedarf | <span data-version="proxy">–</span> |
 | [Telegram](telegram/index.md) | Hannah per Telegram-Chat ansprechen, als eigener Prozess | Bei Bedarf | <span data-version="telegram">–</span> |

@@ -19,6 +19,10 @@ Firmware-Verteilung (Erstflash + laufende OTA-Updates) läuft über den
 
 Optional spielt ein Satellit auch Musik aus [Music Assistant](../../manual/music.md) ab.
 
+Du hast schon ein ESPHome-Sprachgerät? Das geht über das
+[ESPHome-Gateway](../esphome-gateway/index.md), mit ein paar
+[Unterschieden](../esphome-gateway/index.md#hannah-satellit-oder-esphome-gerat).
+
 !!! tip "Noch keine Hardware?"
     Zum Ausprobieren gibt es den [Lite-Satelliten](lite.md) — ein kleines Programm, das
     deinen PC mit Mikrofon und Lautsprecher zum Satelliten macht. Kein Ersatz für einen

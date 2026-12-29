@@ -77,6 +77,7 @@ Installations-Script pro Komponente.
     <label><input type="checkbox" data-hcb="component-timer"> Timer — Timer und Wecker</label>
     <label><input type="checkbox" data-hcb="component-logcollector"> LogCollector — sammelt Logs aller anderen Komponenten</label>
     <label><input type="checkbox" data-hcb="component-assetserver"> Asset Server — liefert Sounds (Jingles, Benachrichtigungen) an die Satelliten. Ohne ihn läuft Hannah, die Satelliten bleiben aber stumm</label>
+    <label><input type="checkbox" data-hcb="component-esphome"> ESPHome-Gateway — nur, wenn du ein ESPHome-Sprachgerät hast (experimentell)</label>
     </fieldset>
 
     <fieldset>
@@ -158,6 +159,11 @@ Installations-Script pro Komponente.
     Melde dich unter <code>http://&lt;deine-IP&gt;:8080</code> als <code>admin</code> an (Passwort:
     <code>ADMIN_PASSWORD</code> aus der Datei) und richte den Zugang für die Satelliten ein —
     siehe <a href="../../components/asset-server/configuration/#zugang-fur-die-satelliten-einrichten">Asset Server → Konfiguration</a>. Dort gibt es auch ein Starter-Paket mit den Standard-Sounds zum Importieren.</p>
+    <p data-hcb="esphome-note" hidden><strong>ESPHome-Gateway:</strong> Öffne
+    <code>http://&lt;deine-IP&gt;:8099</code> (Benutzername egal, Passwort:
+    <code>HANNAH_GATEWAY_WEB__PASSWORD</code> aus der Datei) und füge dein Gerät hinzu. Nutzt du
+    den Asset Server, trägst du dort noch sein Token ein — siehe
+    <a href="../../components/esphome-gateway/installation/#3-im-browser-einrichten">ESPHome-Gateway → Installation</a>.</p>
     <pre><code data-hcb="yaml-code"></code></pre>
     <button type="button" data-hcb="download-compose">docker-compose.yml herunterladen</button>
     <button type="button" data-copy-target='[data-hcb="yaml-code"]'>In Zwischenablage kopieren</button>
@@ -336,6 +342,25 @@ Installations-Script pro Komponente.
               # Nötig, solange du ihn ohne HTTPS betreibst (sonst klappt der Login nicht)
               INSECURE_COOKIE: "true"
 
+          hannah-esphome-gateway:
+            image: ghcr.io/leonie-network/hannah-esphome-gateway:latest
+            container_name: hannah-esphome-gateway
+            restart: unless-stopped
+            pull_policy: always
+            profiles: ["full", "with-esphome"]
+            depends_on:
+              hannah-core:
+                condition: service_healthy
+            # Im Netzwerk des Rechners, sonst findet es deine ESPHome-Geräte nicht.
+            # Deshalb unten die IP des Docker-Hosts statt Container-Namen.
+            network_mode: host
+            volumes:
+              - esphome_gateway_data:/config
+            environment:
+              HANNAH_GATEWAY_WEB__PASSWORD: "change-me"
+              HANNAH_GATEWAY_HANNAH__ADDRESS: "192.168.x.x:50051"
+              HANNAH_GATEWAY_MQTT__HOST: "192.168.x.x"
+
           mysql-db:
             image: mysql:8.0
             container_name: hannah-db
@@ -388,6 +413,7 @@ Installations-Script pro Komponente.
           mosquitto_log:
           hannah_mem:
           hannah_voiceid_profiles:
+          esphome_gateway_data:
 
         networks:
           hannah_network:
@@ -397,7 +423,7 @@ Installations-Script pro Komponente.
     !!! warning "Passwörter ändern"
         Alle Platzhalter, die mit `change-me` beginnen, vor dem produktiven Einsatz durch
         eigene, zufällige Werte ersetzen — die MySQL-Passwörter (dort steht wörtlich
-        `change-me`), das Asset-Server-Admin-Passwort (`change-me`) und der WebUI-Secret-Key (dort steht `change-me-to-a-random-string`).
+        `change-me`), das Asset-Server-Admin-Passwort (`change-me`), das Passwort des ESPHome-Gateways (`change-me`) und der WebUI-Secret-Key (dort steht `change-me-to-a-random-string`).
 
     ### Config-Dateien anlegen
 
@@ -471,6 +497,7 @@ Installations-Script pro Komponente.
     | `with-asset-server` | Asset Server (Sounds für die Satelliten, siehe [Asset Server](../components/asset-server/installation.md)) |
     | `with-db` | MySQL (Activity-Log) |
     | `with-mqtt` | Mosquitto (falls du keinen eigenen MQTT-Broker hast) |
+    | `with-esphome` | [ESPHome-Gateway](../components/esphome-gateway/installation.md) für ESPHome-Sprachgeräte |
     | `full` | alles zusammen |
 
     !!! warning "MQTT ist keine Option, nur der Broker dahinter"

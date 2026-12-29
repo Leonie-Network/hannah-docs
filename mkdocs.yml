@@ -60,6 +60,10 @@ nav:
               - Inbetriebnahme: components/satellite/commissioning.md
               - Konfiguration: components/satellite/configuration.md
               - Lite-Satellit (PC): components/satellite/lite.md
+          - ESPHome-Gateway:
+              - Übersicht: components/esphome-gateway/index.md
+              - Installation: components/esphome-gateway/installation.md
+              - Eigenes Gerät bauen: components/esphome-gateway/builder.md
           - Asset Server:
               - Übersicht: components/asset-server/index.md
               - Installation: components/asset-server/installation.md
@@ -141,6 +145,7 @@ extra_css:
 extra_javascript:
   - assets/js/compose-builder.js
   - assets/js/autodeploy-builder.js
+  - assets/js/esphome-builder.js
 
 markdown_extensions:
   - abbr
