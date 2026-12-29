@@ -41,7 +41,7 @@ nav:
       - Erweiterte Einstellungen: manual/settings.md
       - Automatisierung:
           - Trigger: manual/triggers.md
-          - Wecker: manual/alarms.md
+          - Wecker und Timer: manual/alarms.md
       - Komponenten:
           - Übersicht: components/index.md
           - Core:
