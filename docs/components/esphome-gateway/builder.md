@@ -105,7 +105,8 @@ Baust du erst noch, kannst du die Vorschläge einfach so verdrahten.</p>
 ## Auf das Gerät bringen
 
 1. Richte das **ESPHome Device Builder**-Dashboard ein, falls du es noch nicht hast (siehe
-   [Anleitung von ESPHome](https://esphome.io/guides/installing_esphome)).
+   [Anleitung von ESPHome](https://esphome.io/guides/installing_esphome)). Du brauchst
+   **ESPHome 2026.9 oder neuer**: Hast du schon eines, aktualisiere es vorher.
 2. Lege dort ein neues Gerät an, ersetze den vorgeschlagenen Inhalt komplett durch deine
    Datei und speichere.
 3. Wähle **Install**. Beim allerersten Mal muss das Board per **USB-Kabel** angeschlossen

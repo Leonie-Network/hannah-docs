@@ -81,7 +81,7 @@
     action.forEach(function (line) { lines.push("      " + line); });
   }
 
-  // sel: the form; secrets: {apiKey, otaPassword}
+  // sel: the form; secrets: {apiKey}
   function buildYaml(sel, secrets) {
     var leds = sel.leds, pins = sel.pins, out = [];
     function add() { out.push.apply(out, arguments); }
@@ -94,7 +94,8 @@
       "",
       "esphome:",
       "  name: " + slug(sel.name),
-      "  friendly_name: " + yq(sel.name)
+      "  friendly_name: " + yq(sel.name),
+      "  min_version: 2026.9.0"
     );
     led(
       "  on_boot:",
@@ -138,7 +139,7 @@
       "",
       "ota:",
       "  - platform: esphome",
-      "    password: " + yq(secrets.otaPassword),
+      "    encryption: # uses the API key",
       "",
       "wifi:",
       "  ssid: " + yq(sel.wifiSsid),
@@ -299,7 +300,7 @@
       "    pin: GPIO" + pins.ring,
       "    num_leds: " + sel.ledCount,
       "    chipset: WS2812",
-      "    rgb_order: GRB",
+      "    channel_colors: GRB",
       "    gamma_correct: 1.0",
       "    default_transition_length: 0s",
       "    effects:",
@@ -455,7 +456,6 @@
   function newSecrets() {
     return {
       apiKey: btoa(String.fromCharCode.apply(null, randomBytes(32))),
-      otaPassword: Array.from(randomBytes(16), function (b) { return b.toString(16).padStart(2, "0"); }).join(""),
     };
   }
 
