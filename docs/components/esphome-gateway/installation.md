@@ -129,6 +129,26 @@ docker compose up -d
 **Das Gerät wird nicht verbunden.** Unter dem Gerät steht meist der Grund, zum Beispiel ein
 falscher API-Key.
 
+**„Speichern fehlgeschlagen: No such file or directory“.** Dem Gateway fehlt sein Ordner:
+Es legt Geräte und Einstellungen im Container unter `/config` ab, und dort ist nichts
+eingehängt. In deiner `docker-compose.yml` muss beim Gateway stehen:
+
+```yaml
+    volumes:
+      - ./config:/config
+```
+
+Hast du stattdessen ein benanntes Volume (so macht es der
+[Builder](../../manual/installation.md)), heißt die Zeile
+`- esphome_gateway_data:/config`, und ganz unten in der Datei steht zusätzlich:
+
+```yaml
+volumes:
+  esphome_gateway_data:
+```
+
+Danach `docker compose up -d` und das Gerät noch einmal eintragen.
+
 **Hannah hört zu, antwortet aber nicht.** Prüfe im Reiter „Einstellungen“, ob bei Hannah
 Core ein grüner Punkt steht.
 
