@@ -36,6 +36,20 @@ dabei nennst. Stehen dort mehrere Satelliten, klingeln alle, und du musst nur an
 stoppen. Nach dem ersten Ton sagt Hannah einmal, welcher Timer abgelaufen ist
 (*"Dein Timer ist abgelaufen: Pizza."*), danach klingelt es weiter.
 
+### Restzeit auf dem LED-Ring
+
+Läuft ein Timer, zeigt der LED-Ring der Satelliten, auf denen er klingeln wird, die
+Restzeit in **Türkis**. Der Ring ist am Anfang voll und wird immer kürzer.
+
+- Bei langen Timern erscheint die Anzeige erst, wenn noch 30 Minuten übrig sind.
+- Laufen mehrere Timer, siehst du den, der als nächster abläuft.
+- Während Hannah zuhört oder spricht, pausiert die Anzeige. Bei stummgeschaltetem Mikrofon
+  bleibt der Ring rot.
+- ESPHome-Geräte zeigen die Restzeit nicht.
+
+Die 30 Minuten änderst du in der WebUI unter **Einstellungen** → Kategorie **ringing**:
+`timer_display_max_s`, in Sekunden. Bei `0` wird keine Restzeit angezeigt.
+
 ## Verhalten beim Klingeln
 
 - Wecker und Timer klingeln, bis du sie stoppst.
