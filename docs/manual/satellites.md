@@ -41,6 +41,37 @@ Fehlauslösungen führen. Aus ist der sichere Standard.
 Hannah — er kann sich danach jederzeit neu registrieren, taucht dann aber wieder als
 unzugeordnet (kein Besitzer, kein Raum) auf.
 
+## Was der LED-Ring anzeigt
+
+Der Leuchtring am Satelliten zeigt dir, was Hannah gerade tut und ob etwas auf dich wartet.
+Ist er aus, ist alles in Ordnung: Der Satellit wartet darauf, dass du ihn ansprichst.
+
+| Anzeige | Bedeutung |
+|---|---|
+| Aus | Bereit |
+| Weißes Lauflicht | Der Satellit startet |
+| Blau, dreht sich | Hannah hört dir zu |
+| Blau, pulsiert | Hannah verarbeitet, was du gesagt hast |
+| Grün, pulsiert | Hannah spricht |
+| Rot, dauerhaft | Das Mikrofon ist stummgeschaltet |
+| **Gelb, dauerhaft** | **Eine Nachricht wartet auf dich** |
+| Türkis, wird kürzer | Ein Timer läuft, siehe [Wecker und Timer](alarms.md#restzeit-auf-dem-led-ring) |
+| Weißer Balken, nur kurz | Die eingestellte Lautstärke |
+
+**Das gelbe Licht ist keine Störung.** Frag Hannah einfach: *"Habe ich Nachrichten?"* (vorher
+wie gewohnt das Wake-Word sagen). Sie liest dir alles vor, was offen ist, danach geht das
+Licht aus. Das gelbe Licht erscheint nur auf Satelliten, bei denen du als Besitzer
+eingetragen bist.
+
+Nachrichten können von anderen Personen in deinem Haushalt kommen oder von Hannah selbst.
+Nutzer mit Trust-Level 10 bekommen zum Beispiel eine, wenn ein Update länger als 24 Stunden
+aussteht.
+
+Bleibt der Ring immer dunkel, auch wenn du mit Hannah sprichst, kann seine Helligkeit auf 0
+stehen. Du stellst sie pro Satellit im
+[Satellite Manager des ioBroker-Adapters](../components/iobroker-adapter/usage.md#satellite-manager)
+ein.
+
 ## Firmware-Updates
 
 Ist eine neuere Firmware verfügbar, zeigt die Firmware-Spalte (nur Trust ≥ 10) einen
